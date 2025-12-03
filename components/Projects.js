@@ -64,29 +64,29 @@ export default function Projects() {
   };
 
   return (
-    <section id="work" className="py-20 px-6 border-t border-gray-700/30">
+    <section id="projects" className="py-20 px-6 bg-gradient-to-b from-stone-50 to-amber-50">
       <div className="max-w-6xl mx-auto">
         <div className="mb-16">
-          <h2 className="text-4xl font-bold text-white mb-4">Featured Projects</h2>
-          <p className="text-gray-400 text-lg">Showcasing my recent work and technical expertise</p>
+          <h2 className="text-4xl font-bold text-stone-900 mb-4">Featured Projects</h2>
+          <p className="text-stone-600 text-lg">Showcasing my recent work and technical expertise</p>
         </div>
 
         <div className="space-y-12">
           {projects.map((project, idx) => (
             <div
               key={idx}
-              className="group bg-gradient-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 rounded-xl p-8 hover:border-blue-500/30 hover:from-gray-800/60 hover:to-gray-900/60 transition-all duration-500 overflow-hidden"
+              className="group bg-gradient-to-br from-stone-50 via-white to-amber-50 border border-amber-200 rounded-xl p-8 hover:border-amber-400 hover:shadow-xl transition-all duration-500 overflow-hidden"
             >
               <div className="flex flex-col lg:flex-row gap-8 items-start">
                 <div className="flex-1 space-y-5">
-                  <h3 className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">{project.title}</h3>
-                  <p className="text-gray-400 leading-relaxed">{project.description}</p>
+                  <h3 className="text-2xl font-bold text-stone-900 group-hover:text-amber-900 transition-colors">{project.title}</h3>
+                  <p className="text-stone-600 leading-relaxed">{project.description}</p>
 
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 bg-blue-500/10 text-blue-300 text-xs font-medium rounded-full border border-blue-500/30 hover:border-blue-400/60 transition-colors"
+                        className="px-3 py-1 bg-amber-100 text-stone-700 text-xs font-medium rounded-full border border-amber-300 hover:border-amber-500 transition-colors"
                       >
                         {tech}
                       </span>
@@ -98,7 +98,7 @@ export default function Projects() {
                       href={project.liveLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-medium transition-all duration-200 shadow-lg hover:shadow-blue-500/50 hover:-translate-y-1"
+                      className="inline-flex items-center gap-2 bg-gradient-to-r from-stone-900 via-amber-900 to-stone-800 hover:from-stone-800 hover:to-amber-800 text-white px-6 py-2.5 rounded-lg font-medium transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-1"
                     >
                       <ExternalLink size={18} />
                       View Live
@@ -107,7 +107,7 @@ export default function Projects() {
                       href={project.githubLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white px-6 py-2.5 rounded-lg font-medium transition-all duration-200 hover:bg-gray-800/50"
+                      className="inline-flex items-center gap-2 border border-amber-400 hover:border-amber-600 text-stone-700 hover:text-stone-900 px-6 py-2.5 rounded-lg font-medium transition-all duration-200 hover:bg-amber-100"
                     >
                       <Github size={18} />
                       Code
@@ -115,13 +115,13 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <div className="relative w-full lg:w-80 h-56 lg:h-48 rounded-lg overflow-hidden shadow-xl group-hover:shadow-2xl group-hover:shadow-blue-500/20 transition-all duration-300">
+                <div className="relative w-full lg:w-80 h-56 lg:h-48 rounded-lg overflow-hidden shadow-xl group-hover:shadow-2xl transition-all duration-300">
                   <img
                     src={project.images[currentImageIndex[idx]]}
                     alt={`${project.title} preview ${currentImageIndex[idx] + 1}`}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     onError={(e) => {
-                      e.currentTarget.src = 'https://via.placeholder.com/400x300?text=Project+Image';
+                      e.currentTarget.src = 'https://via.placeholder.com/400x300/fef3c7/78716c?text=Project+Image';
                     }}
                   />
                   
@@ -129,7 +129,7 @@ export default function Projects() {
                     <>
                       <button
                         onClick={() => prevImage(idx)}
-                        className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition-all opacity-0 group-hover:opacity-100"
+                        className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-stone-900 p-2 rounded-full transition-all opacity-0 group-hover:opacity-100 shadow-lg"
                         aria-label="Previous image"
                       >
                         <ChevronLeft size={20} />
@@ -137,7 +137,7 @@ export default function Projects() {
                       
                       <button
                         onClick={() => nextImage(idx)}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition-all opacity-0 group-hover:opacity-100"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-stone-900 p-2 rounded-full transition-all opacity-0 group-hover:opacity-100 shadow-lg"
                         aria-label="Next image"
                       >
                         <ChevronRight size={20} />
@@ -156,8 +156,8 @@ export default function Projects() {
                             }}
                             className={`w-2 h-2 rounded-full transition-all ${
                               currentImageIndex[idx] === imgIdx
-                                ? 'bg-blue-500 w-6'
-                                : 'bg-white/50 hover:bg-white/80'
+                                ? 'bg-amber-600 w-6'
+                                : 'bg-white/70 hover:bg-white'
                             }`}
                             aria-label={`Go to image ${imgIdx + 1}`}
                           />

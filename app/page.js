@@ -6,7 +6,7 @@ import Contact from '../components/Contact'
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="relative overflow-x-hidden">
       <Navbar />
       <Hero />
       <Projects />
