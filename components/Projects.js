@@ -15,18 +15,7 @@ export default function Projects() {
         '/images/projects/rdpms3.jpg',
       ],
     },
-    {
-      title: 'Plant Disease Detection System',
-      description: 'AI/ML system using Python and TensorFlow achieving 93% accuracy in identifying plant diseases.',
-      technologies: ['Python', 'TensorFlow', 'React.js', 'REST API'],
-      liveLink: 'https://rahulcodes01.github.io/pdds/',
-      githubLink: 'https://github.com/yourusername/plant-disease-detection',
-      images: [
-        '/images/projects/pdds1.jpg',
-        '/images/projects/pdds2.jpg',
-        '/images/projects/pdds3.jpg',
-      ],
-    },
+   
     {
       title: 'RMS - Remote Monitoring System for Indian Railways',
       description: 'Real-time monitoring dashboard for Integrated Passenger Information System with live tracking.',
@@ -37,6 +26,19 @@ export default function Projects() {
         '/images/projects/rms1.jpg',
         '/images/projects/rms2.jpg',
         '/images/projects/rms3.jpg',
+      ],
+    },
+
+     {
+      title: 'Plant Disease Detection System',
+      description: 'AI/ML system using Python and TensorFlow achieving 93% accuracy in identifying plant diseases.',
+      technologies: ['Python', 'TensorFlow', 'React.js', 'REST API'],
+      liveLink: 'https://rahulcodes01.github.io/pdds/',
+      githubLink: 'https://github.com/yourusername/plant-disease-detection',
+      images: [
+        '/images/projects/pdds1.jpg',
+        '/images/projects/pdds2.jpg',
+        '/images/projects/pdds3.jpg',
       ],
     },
   ];
