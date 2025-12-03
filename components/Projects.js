@@ -1,0 +1,176 @@
+import { ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
+
+export default function Projects() {
+  const projects = [
+    {
+      title: 'RDPMS - Remote Diagnostics & Preventive Maintenance',
+      description: 'Real-time monitoring platform for IPS devices with hierarchical access control and predictive analytics.',
+      technologies: ['Next.js', 'MERN', 'AWS DynamoDB', 'WebSockets'],
+      liveLink: 'https://rdpms-host.d2j3t1mw4idx4u.amplifyapp.com',
+      githubLink: 'https://github.com/RahulCodes01/rdpms',
+      images: [
+        '/images/projects/rdpms1.jpg',
+        '/images/projects/rdpms2.jpg',
+        '/images/projects/rdpms3.jpg',
+      ],
+    },
+    {
+      title: 'Plant Disease Detection System',
+      description: 'AI/ML system using Python and TensorFlow achieving 93% accuracy in identifying plant diseases.',
+      technologies: ['Python', 'TensorFlow', 'React.js', 'REST API'],
+      liveLink: 'https://your-plant-disease-live-link.com',
+      githubLink: 'https://github.com/yourusername/plant-disease-detection',
+      images: [
+        '/images/projects/pdds1.jpg',
+        '/images/projects/pdds2.jpg',
+        '/images/projects/pdds3.jpg',
+      ],
+    },
+    {
+      title: 'RMS - Remote Monitoring System for Indian Railways',
+      description: 'Real-time monitoring dashboard for Integrated Passenger Information System with live tracking.',
+      technologies: ['Next.js', 'Handlebars.js', 'WebSockets', 'RBAC'],
+      liveLink: 'https://rms-f1.vercel.app',
+      githubLink: 'https://github.com/RahulCodes01',
+      images: [
+        '/images/projects/rms1.jpg',
+        '/images/projects/rms2.jpg',
+        '/images/projects/rms3.jpg',
+      ],
+    },
+  ];
+
+  const [currentImageIndex, setCurrentImageIndex] = useState(
+    projects.map(() => 0)
+  );
+
+  const nextImage = (projectIndex) => {
+    setCurrentImageIndex((prev) => {
+      const newIndices = [...prev];
+      newIndices[projectIndex] = (newIndices[projectIndex] + 1) % projects[projectIndex].images.length;
+      return newIndices;
+    });
+  };
+
+  const prevImage = (projectIndex) => {
+    setCurrentImageIndex((prev) => {
+      const newIndices = [...prev];
+      newIndices[projectIndex] = 
+        (newIndices[projectIndex] - 1 + projects[projectIndex].images.length) % 
+        projects[projectIndex].images.length;
+      return newIndices;
+    });
+  };
+
+  return (
+    <section id="work" className="py-20 px-6 border-t border-gray-700/30">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-16">
+          <h2 className="text-4xl font-bold text-white mb-4">Featured Projects</h2>
+          <p className="text-gray-400 text-lg">Showcasing my recent work and technical expertise</p>
+        </div>
+
+        <div className="space-y-12">
+          {projects.map((project, idx) => (
+            <div
+              key={idx}
+              className="group bg-gradient-to-br from-gray-800/40 to-gray-900/40 border border-gray-700/50 rounded-xl p-8 hover:border-blue-500/30 hover:from-gray-800/60 hover:to-gray-900/60 transition-all duration-500 overflow-hidden"
+            >
+              <div className="flex flex-col lg:flex-row gap-8 items-start">
+                <div className="flex-1 space-y-5">
+                  <h3 className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">{project.title}</h3>
+                  <p className="text-gray-400 leading-relaxed">{project.description}</p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 bg-blue-500/10 text-blue-300 text-xs font-medium rounded-full border border-blue-500/30 hover:border-blue-400/60 transition-colors"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap gap-4 pt-4">
+                    <a
+                      href={project.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-medium transition-all duration-200 shadow-lg hover:shadow-blue-500/50 hover:-translate-y-1"
+                    >
+                      <ExternalLink size={18} />
+                      View Live
+                    </a>
+                    <a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white px-6 py-2.5 rounded-lg font-medium transition-all duration-200 hover:bg-gray-800/50"
+                    >
+                      <Github size={18} />
+                      Code
+                    </a>
+                  </div>
+                </div>
+
+                <div className="relative w-full lg:w-80 h-56 lg:h-48 rounded-lg overflow-hidden shadow-xl group-hover:shadow-2xl group-hover:shadow-blue-500/20 transition-all duration-300">
+                  <img
+                    src={project.images[currentImageIndex[idx]]}
+                    alt={`${project.title} preview ${currentImageIndex[idx] + 1}`}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    onError={(e) => {
+                      e.currentTarget.src = 'https://via.placeholder.com/400x300?text=Project+Image';
+                    }}
+                  />
+                  
+                  {project.images.length > 1 && (
+                    <>
+                      <button
+                        onClick={() => prevImage(idx)}
+                        className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition-all opacity-0 group-hover:opacity-100"
+                        aria-label="Previous image"
+                      >
+                        <ChevronLeft size={20} />
+                      </button>
+                      
+                      <button
+                        onClick={() => nextImage(idx)}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition-all opacity-0 group-hover:opacity-100"
+                        aria-label="Next image"
+                      >
+                        <ChevronRight size={20} />
+                      </button>
+                      
+                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                        {project.images.map((_, imgIdx) => (
+                          <button
+                            key={imgIdx}
+                            onClick={() => {
+                              setCurrentImageIndex((prev) => {
+                                const newIndices = [...prev];
+                                newIndices[idx] = imgIdx;
+                                return newIndices;
+                              });
+                            }}
+                            className={`w-2 h-2 rounded-full transition-all ${
+                              currentImageIndex[idx] === imgIdx
+                                ? 'bg-blue-500 w-6'
+                                : 'bg-white/50 hover:bg-white/80'
+                            }`}
+                            aria-label={`Go to image ${imgIdx + 1}`}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
