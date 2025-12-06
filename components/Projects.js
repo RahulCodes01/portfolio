@@ -33,8 +33,8 @@ export default function Projects() {
       title: 'Plant Disease Detection System',
       description: 'AI/ML system using Python and TensorFlow achieving 93% accuracy in identifying plant diseases.',
       technologies: ['Python', 'TensorFlow', 'React.js', 'REST API'],
-      liveLink: 'https://github.com/RahulCodes01/plant-disease-detection-system',
-      githubLink: 'https://pdds-gamma.vercel.app/',
+      liveLink: 'https://pdds-gamma.vercel.app/',
+      githubLink: 'https://github.com/RahulCodes01/plant-disease-detection-system',
       images: [
         '/images/projects/pdds1.jpg',
         '/images/projects/pdds2.jpg',
