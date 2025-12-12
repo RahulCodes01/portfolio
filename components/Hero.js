@@ -2,8 +2,10 @@
 
 import { Mail, ChevronDown, X } from "lucide-react";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
+  const router = useRouter();
   const [showTechModal, setShowTechModal] = useState(false);
 
   const techCategories = {
@@ -115,6 +117,7 @@ export default function Hero() {
                 </button>
 
                 <button
+                  onClick={() => router.push("/education-certifications")}
                   className="px-6 py-2.5 bg-slate-700 hover:bg-slate-800 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all text-sm sm:text-base"
                 >
                   Education & Certifications →
