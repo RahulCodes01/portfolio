@@ -1,5 +1,5 @@
 {
-  "/not-found": "app/not-found.js",
-  "/page": "app/page.js",
-  "/education-certifications/page": "app/education-certifications/page.js"
+  "/_not-found": "app/_not-found.js",
+  "/education-certifications/page": "app/education-certifications/page.js",
+  "/page": "app/page.js"
 }

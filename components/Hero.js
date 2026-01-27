@@ -55,144 +55,155 @@ export default function Hero() {
     <>
       <section
         id="home"
-        className="relative min-h-screen flex items-center justify-center pt-16 md:pt-20 px-4 sm:px-6 overflow-hidden bg-gradient-to-br from-slate-50 via-white to-slate-100"
+        className="relative min-h-screen flex items-center justify-center pt-20 px-4 sm:px-6 overflow-hidden bg-[#f8fafc]"
       >
-        <div className="max-w-6xl mx-auto w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+        {/* Subtle Background Decorative Elements */}
+        <div className="absolute top-0 -left-4 w-72 h-72 bg-slate-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div className="absolute top-0 -right-4 w-72 h-72 bg-slate-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        
+        {/* Refined Grid Pattern */}
+        <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
+
+        <div className="max-w-7xl mx-auto w-full relative z-10 px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center text-center space-y-8 md:space-y-12">
             
-            {/* LEFT CONTENT */}
-            <div className="space-y-6 md:space-y-8">
-
-              <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-blue-50 border border-blue-200 rounded-full">
-                <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></div>
-                <span className="text-blue-700 text-xs sm:text-sm font-medium">
-                  Welcome to my portfolio
-                </span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-slate-900 leading-tight">
-                Hi, I'm{" "}
-                <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
-                  Rahul
-                </span>
-              </h1>
-
-              <p className="text-lg sm:text-xl md:text-2xl text-slate-700 font-semibold">
-                Full Stack Developer & AI/ML Enthusiast
-              </p>
-
-              <p className="text-slate-600 text-base sm:text-lg max-w-lg leading-relaxed">
-                I craft modern, high-performance web applications with clean architecture and exceptional user experiences. Specialized in MERN and Next.js development.
-              </p>
-
-              {/* CTA BUTTONS */}
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2">
-                <a
-                  href="#projects"
-                  className="px-6 sm:px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all shadow-lg hover:shadow-xl flex items-center justify-center sm:justify-start gap-2 group text-center sm:text-left"
-                >
-                  View My Work
-                  <ChevronDown
-                    size={20}
-                    className="group-hover:translate-y-1 transition-transform"
-                  />
-                </a>
-
-                <a
-                  href="#contact"
-                  className="px-6 sm:px-8 py-3 border-2 border-slate-300 hover:border-blue-600 text-slate-700 hover:text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition-all flex items-center justify-center gap-2 text-center"
-                >
-                  <Mail size={20} />
-                  Get In Touch
-                </a>
-              </div>
-
-              {/* Tech & Education Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <button
-                  onClick={() => setShowTechModal(true)}
-                  className="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium rounded-lg border border-slate-300 shadow-sm hover:shadow-md transition-all text-sm sm:text-base"
-                >
-                  View Technologies →
-                </button>
-
-                <button
-                  onClick={() => router.push("/education-certifications")}
-                  className="px-6 py-2.5 bg-slate-700 hover:bg-slate-800 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all text-sm sm:text-base"
-                >
-                  Education & Certifications →
-                </button>
-              </div>
-
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-6 sm:pt-8 border-t border-slate-200">
-                <div>
-                  <p className="text-2xl sm:text-3xl font-bold text-slate-900">10+</p>
-                  <p className="text-slate-600 text-xs sm:text-sm font-medium">Projects</p>
-                </div>
-                <div>
-                  <p className="text-2xl sm:text-3xl font-bold text-slate-900">1+</p>
-                  <p className="text-slate-600 text-xs sm:text-sm font-medium">Years Experience</p>
-                </div>
-                <div>
-                  <p className="text-2xl sm:text-3xl font-bold text-slate-900">40+</p>
-                  <p className="text-slate-600 text-xs sm:text-sm font-medium">Technologies</p>
-                </div>
-              </div>
+            {/* Minimalist Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white border border-slate-200 rounded-full shadow-sm animate-fade-in-up">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-slate-500"></span>
+              </span>
+              <span className="text-slate-600 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]">
+                Available for new opportunities
+              </span>
             </div>
 
-            {/* RIGHT IMAGE */}
-            <div className="flex justify-center mt-8 lg:mt-0">
-              <div className="relative w-56 sm:w-72 md:w-80">
-                <div className="absolute inset-0 bg-blue-200 rounded-3xl blur-3xl opacity-20"></div>
+            {/* Main Content */}
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-12 md:gap-20 w-full">
+              <div className="flex-1 text-center lg:text-left space-y-6 md:space-y-8">
+                <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-black text-slate-950 leading-[0.85] tracking-tight uppercase italic flex flex-col items-center lg:items-start">
+                  <span className="relative">
+                    RAHUL
+                    <span className="absolute bottom-0 left-0 w-full h-[3px] bg-slate-900/10 -z-10"></span>
+                  </span>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-500 via-slate-800 to-slate-950">
+                    KUMAR
+                  </span>
+                </h1>
 
-                <div className="relative rounded-3xl overflow-hidden border-2 border-slate-300 p-1 bg-gradient-to-br from-slate-100 to-slate-200">
-                  <div className="relative rounded-3xl overflow-hidden bg-slate-50 aspect-square">
-                    <img
-                      src="/profile.jpg"
-                      className="w-full h-full object-cover"
-                      alt="Rahul"
-                    />
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-slate-500 text-sm md:text-lg font-bold uppercase tracking-widest">
+                  <span className="flex items-center gap-2">WEB</span>
+                  <span className="text-slate-300 hidden sm:block">•</span>
+                  <span className="flex items-center gap-2">APP</span>
+                  <span className="text-slate-300 hidden sm:block">•</span>
+                  <span className="flex items-center gap-2">DESKTOP</span>
+                  <span className="text-slate-300 hidden sm:block">•</span>
+                  <span className="flex items-center gap-2">AI/ML</span>
+                  <span className="text-slate-300 hidden sm:block">•</span>
+                  <span className="flex items-center gap-2">IOT</span>
+                  <span className="text-slate-300 hidden sm:block">•</span>
+                  <span className="flex items-center gap-2">AWS</span>
+                  <span className="text-slate-300 hidden sm:block">•</span>
+                  <span className="flex items-center gap-2">CLOUD</span>
+                </div>
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/40 to-transparent flex items-end p-6 sm:p-8">
-                      <div className="text-white">
-                        <p className="text-xl sm:text-2xl font-bold">Rahul</p>
-                        <p className="text-slate-200 text-sm">Full Stack Developer</p>
-                      </div>
-                    </div>
+                <p className="text-slate-500 text-lg md:text-xl font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 italic">
+                  "I am a <span className="text-slate-900 font-bold not-italic">Full Stack Architect</span> crafting high-performance digital ecosystems. 
+                  My craft lies at the intersection of complex cloud-native logic and immersive web interfaces—transforming industrial-scale engineering into seamless, human-centric experiences."
+                </p>
+
+                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4 w-full sm:w-auto">
+                  <a
+                    href="#projects"
+                    className="group relative px-10 py-5 bg-slate-900 text-white font-black uppercase tracking-tighter text-lg rounded-2xl hover:scale-105 transition-all duration-300 overflow-hidden w-full sm:w-auto text-center shadow-2xl shadow-slate-200"
+                  >
+                    <span className="relative z-10 flex items-center justify-center gap-2">
+                      Selected Works
+                      <ChevronDown size={20} className="group-hover:translate-y-1 transition-transform" />
+                    </span>
+                  </a>
+
+                  <div className="flex items-center gap-3 w-full sm:w-auto">
+                    <button
+                      onClick={() => setShowTechModal(true)}
+                      className="flex-1 sm:flex-none px-8 py-5 bg-white border border-slate-200 text-slate-900 font-bold uppercase tracking-widest text-xs rounded-2xl hover:bg-slate-50 transition-all shadow-sm active:translate-y-1"
+                    >
+                      Stacks
+                    </button>
+                    <a
+                      href="#bio"
+                      className="flex-1 sm:flex-none px-8 py-5 bg-white border border-slate-200 text-slate-900 font-bold uppercase tracking-widest text-xs rounded-2xl hover:bg-slate-50 transition-all shadow-sm active:translate-y-1 text-center"
+                    >
+                      Bio
+                    </a>
                   </div>
                 </div>
               </div>
+
+              {/* Profile Image Container */}
+              <div className="relative group w-full max-w-[320px] sm:max-w-md aspect-[4/5] rounded-[2.5rem] overflow-hidden">
+                <div className="absolute inset-0 bg-slate-200 animate-pulse"></div>
+                <img 
+                  src="/profile.jpg" 
+                  alt="Rahul Kumar" 
+                  className="absolute inset-0 w-full h-full object-cover transition-all duration-700 scale-110 group-hover:scale-100"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-8 pt-20 bg-gradient-to-t from-slate-900/60 to-transparent">
+                  <p className="text-white text-xs font-black uppercase tracking-[0.3em] opacity-80 mb-1">Developer — 2026</p>
+                  <p className="text-white text-2xl font-black italic tracking-tighter">BASED IN INDIA</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Stats Bar */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16 pt-12 border-t border-slate-200 w-full">
+              {[
+                { label: "Projects", value: "12+" },
+                { label: "Experience", value: "01+" },
+                { label: "Clients", value: "05+" },
+                { label: "Tools", value: "25+" }
+              ].map((stat, i) => (
+                <div key={i} className="text-center">
+                  <p className="text-3xl md:text-4xl font-black text-slate-900 tracking-tighter italic">{stat.value}</p>
+                  <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mt-1">{stat.label}</p>
+                </div>
+              ))}
             </div>
 
           </div>
+        </div>
+
+        {/* Minimal Scroll Indicator */}
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 opacity-30">
+          <div className="w-[1px] h-12 bg-slate-400"></div>
+          <span className="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold">Scroll</span>
         </div>
       </section>
 
       {/* TECHNOLOGIES MODAL */}
       {showTechModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-[999] p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md max-h-[90vh] p-6 shadow-2xl overflow-y-auto relative">
+        <div className="fixed inset-0 bg-slate-900/10 backdrop-blur-sm flex justify-center items-center z-[999] p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-md max-h-[90vh] p-8 shadow-2xl overflow-y-auto relative">
             <button
-              className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 transition-colors"
+              className="absolute top-6 right-6 text-slate-400 hover:text-slate-900 transition-colors"
               onClick={() => setShowTechModal(false)}
             >
               <X size={24} />
             </button>
 
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 pr-8">
-              Technologies I Use
+            <h2 className="text-3xl font-black text-slate-900 mb-8 tracking-tighter italic uppercase">
+              Technology Stack
             </h2>
 
-            <div className="space-y-6">
+            <div className="space-y-8">
               {Object.entries(techCategories).map(([category, items]) => (
                 <div key={category}>
-                  <p className="text-slate-900 font-semibold mb-3 text-sm uppercase tracking-wide text-blue-600">{category}</p>
-                  <div className="grid grid-cols-2 gap-2">
+                  <p className="text-slate-400 font-bold mb-4 text-[10px] uppercase tracking-[0.2em]">{category}</p>
+                  <div className="flex flex-wrap gap-2">
                     {items.map((tech) => (
                       <div
                         key={tech}
-                        className="px-3 py-2.5 bg-slate-50 border border-slate-200 hover:border-blue-300 hover:bg-blue-50 rounded-lg text-slate-800 text-sm font-medium transition-all"
+                        className="px-4 py-2 bg-slate-50 border border-slate-100 rounded-xl text-slate-700 text-xs font-bold uppercase tracking-tight"
                       >
                         {tech}
                       </div>
@@ -201,7 +212,6 @@ export default function Hero() {
                 </div>
               ))}
             </div>
-
           </div>
         </div>
       )}

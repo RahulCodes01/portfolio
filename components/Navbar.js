@@ -6,45 +6,37 @@ export default function Navbar() {
     { name: "Contact", href: "#contact" },
   ];
   return (
-    <nav className="fixed w-full z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200 shadow-sm">
-      {" "}
-      <div className="max-w-7xl mx-auto px-4">
-        {" "}
-        <div className="flex justify-center items-center h-16 sm:h-20">
-          {" "}
-          {/* FULL NAVBAR (mobile + desktop both) */}{" "}
-          <div className=" flex items-center gap-6 sm:gap-10 bg-white/90 backdrop-blur-xl px-6 sm:px-10 py-2 rounded-full border border-gray-300 shadow-sm ">
-            {" "}
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-gray-700 hover:text-black transition text-base sm:text-lg font-medium"
-              >
-                {" "}
-                {item.name}{" "}
-              </a>
-            ))}{" "}
-            <div className="w-px h-6 bg-gray-300"></div>{" "}
+    <nav className="fixed w-full z-[100] px-6 py-8">
+      <div className="max-w-7xl mx-auto flex justify-center">
+        <div className="flex items-center gap-8 bg-white/70 backdrop-blur-2xl px-8 py-3 rounded-full border border-slate-200 shadow-[0_8px_32px_rgba(0,0,0,0.04)]">
+          {navItems.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              className="text-slate-500 hover:text-slate-900 transition-all text-[10px] font-bold uppercase tracking-[0.2em]"
+            >
+              {item.name}
+            </a>
+          ))}
+          <div className="w-px h-4 bg-slate-200"></div>
+          <div className="flex items-center gap-5">
             <a
               href="https://github.com/RahulCodes01"
               target="_blank"
-              className="text-gray-700 hover:text-black transition"
+              className="text-slate-400 hover:text-slate-900 transition-all"
             >
-              {" "}
-              <Github className="w-5 h-5 sm:w-6 sm:h-6" />{" "}
-            </a>{" "}
+              <Github className="w-4 h-4" />
+            </a>
             <a
               href="https://www.linkedin.com/in/rahul-kumar-1b743a2b9"
               target="_blank"
-              className="text-gray-700 hover:text-black transition"
+              className="text-slate-400 hover:text-slate-900 transition-all"
             >
-              {" "}
-              <Linkedin className="w-5 h-5 sm:w-6 sm:h-6" />{" "}
-            </a>{" "}
-          </div>{" "}
-        </div>{" "}
-      </div>{" "}
+              <Linkedin className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </div>
     </nav>
   );
 }

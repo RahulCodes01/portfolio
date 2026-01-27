@@ -1,25 +1,33 @@
 {
   "pages": {
-    "/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/page.js"
+    "/_not-found": [
+      "static/chunks/webpack-c80c2ac20f67cf88.js",
+      "static/chunks/fd9d1056-afc906ee1a5069c1.js",
+      "static/chunks/472-8231a13b759242a9.js",
+      "static/chunks/main-app-ff2abde4e966feb1.js",
+      "static/chunks/app/_not-found-b110f5efcfd5d142.js"
     ],
     "/layout": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/css/app/layout.css",
-      "static/chunks/app/layout.js"
+      "static/chunks/webpack-c80c2ac20f67cf88.js",
+      "static/chunks/fd9d1056-afc906ee1a5069c1.js",
+      "static/chunks/472-8231a13b759242a9.js",
+      "static/chunks/main-app-ff2abde4e966feb1.js",
+      "static/css/43c5345995ea55fb.css",
+      "static/chunks/app/layout-7f289e5dcd9b9de1.js"
     ],
     "/education-certifications/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/education-certifications/page.js"
+      "static/chunks/webpack-c80c2ac20f67cf88.js",
+      "static/chunks/fd9d1056-afc906ee1a5069c1.js",
+      "static/chunks/472-8231a13b759242a9.js",
+      "static/chunks/main-app-ff2abde4e966feb1.js",
+      "static/chunks/app/education-certifications/page-676a946a24b70c7a.js"
     ],
-    "/not-found": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/not-found.js"
+    "/page": [
+      "static/chunks/webpack-c80c2ac20f67cf88.js",
+      "static/chunks/fd9d1056-afc906ee1a5069c1.js",
+      "static/chunks/472-8231a13b759242a9.js",
+      "static/chunks/main-app-ff2abde4e966feb1.js",
+      "static/chunks/app/page-500937207c9ead32.js"
     ]
   }
 }

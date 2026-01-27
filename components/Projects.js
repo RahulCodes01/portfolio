@@ -1,12 +1,26 @@
+"use client";
+
 import { ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Projects() {
   const projects = [
     {
-      title: 'RDPMS - Remote Diagnostics & Preventive Maintenance',
-      description: 'Real-time monitoring platform for IPS devices with hierarchical access control and predictive analytics.',
-      technologies: ['Next.js', 'MERN', 'AWS DynamoDB', 'WebSockets'],
+      title: 'IOT-IMS - GEOCON INFRASTRUCTURE',
+      description: 'Unified control plane for industrial IoT nodes. Orchestrates device lifecycle, real-time telemetry processing, and automated firmware updates at scale.',
+      technologies: ['React.js', 'WebSockets', 'Edge Computing', 'IoT'],
+      liveLink: 'https://iot-ims.d1uv2nff4szdeg.amplifyapp.com/',
+      githubLink: 'https://github.com/RahulCodes01',
+      images: [
+        '/images/projects/iot-ims-1.png',
+        '/images/projects/iot-ims-2.png',
+      ],
+      awsServices: ['Amplify', 'IoT Core', 'Lambda', 'DynamoDB'],
+    },
+    {
+      title: 'RDPMS - PREVENTIVE MAINTENANCE',
+      description: 'Enterprise monitoring platform for IPS devices. Uses predictive analytics to detect hardware anomalies and prevent industrial downtime.',
+      technologies: ['Next.js', 'MERN Stack', 'WebSockets'],
       liveLink: 'https://rdpms-host.d2j3t1mw4idx4u.amplifyapp.com',
       githubLink: 'https://github.com/RahulCodes01/rdpms',
       images: [
@@ -14,32 +28,31 @@ export default function Projects() {
         '/images/projects/rdpms2.jpg',
         '/images/projects/rdpms3.jpg',
       ],
+      awsServices: ['S3', 'EC2', 'Route 53', 'CloudFront'],
     },
-   
     {
-      title: 'RMS - Remote Monitoring System for Indian Railways',
-      description: 'Real-time monitoring dashboard for Integrated Passenger Information System with live tracking.',
+      title: 'RMS - RAILWAY MONITORING SYSTEM',
+      description: 'Real-time monitoring dashboard for Indian Railways Integrated Passenger Information System with live asset tracking.',
       technologies: ['Next.js', 'Handlebars.js', 'WebSockets', 'RBAC'],
       liveLink: 'https://rms-f1.vercel.app',
       githubLink: 'https://github.com/RahulCodes01',
       images: [
         '/images/projects/rms1.jpg',
         '/images/projects/rms2.jpg',
-        '/images/projects/rms3.jpg',
       ],
+      awsServices: ['SES', 'SNS', 'CloudWatch'],
     },
-
-     {
-      title: 'Plant Disease Detection System',
-      description: 'AI/ML system using Python and TensorFlow achieving 93% accuracy in identifying plant diseases.',
-      technologies: ['Python', 'TensorFlow', 'React.js', 'REST API'],
-      liveLink: 'https://pdds-gamma.vercel.app/',
-      githubLink: 'https://github.com/RahulCodes01/plant-disease-detection-system',
+    {
+      title: 'HOTELIER - LUXURY HOSPITALITY',
+      description: 'A comprehensive hotel management platform with real-time room availability, specialized suite booking, and integrated service orchestration for modern hospitality.',
+      technologies: ['React.js', 'Netlify', 'UI/UX Design', 'API Integration'],
+      liveLink: 'https://hotelproject011.netlify.app/',
+      githubLink: 'https://github.com/RahulCodes01',
       images: [
-        '/images/projects/pdds1.jpg',
-        '/images/projects/pdds2.jpg',
-        '/images/projects/pdds3.jpg',
+        '/images/projects/hotek1.png',
+        '/images/projects/hotel-2.png',
       ],
+      awsServices: ['S3 (Assets)', 'CloudFront'],
     },
   ];
 
@@ -66,107 +79,102 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-20 px-6 bg-gradient-to-b from-stone-50 to-amber-50">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-16">
-          <h2 className="text-4xl font-bold text-stone-900 mb-4">Featured Projects</h2>
-          <p className="text-stone-600 text-lg">Showcasing my recent work and technical expertise</p>
+    <section id="projects" className="py-24 px-6 bg-white overflow-hidden relative">
+      {/* Subtle Background Pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:32px_32px] opacity-40"></div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="mb-20 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-slate-50 border border-slate-200 rounded-full mb-6">
+            <span className="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>
+            <span className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.2em]">Engineering Portfolio</span>
+          </div>
+          <h2 className="text-5xl md:text-8xl font-black text-slate-900 mb-6 tracking-tighter uppercase italic">
+            CASE <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-400 to-slate-600">STUDIES</span>
+          </h2>
+          <p className="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto font-medium">
+            Bridging high-precision hardware control with scalable cloud-native architectures.
+          </p>
         </div>
 
-        <div className="space-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
           {projects.map((project, idx) => (
             <div
               key={idx}
-              className="group bg-gradient-to-br from-stone-50 via-white to-amber-50 border border-amber-200 rounded-xl p-8 hover:border-amber-400 hover:shadow-xl transition-all duration-500 overflow-hidden"
+              className="group relative flex flex-col bg-[#fdfdfd] border border-slate-200 rounded-[2.5rem] overflow-hidden hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all duration-700"
             >
-              <div className="flex flex-col lg:flex-row gap-8 items-start">
-                <div className="flex-1 space-y-5">
-                  <h3 className="text-2xl font-bold text-stone-900 group-hover:text-amber-900 transition-colors">{project.title}</h3>
-                  <p className="text-stone-600 leading-relaxed">{project.description}</p>
+              {/* Image Container */}
+              <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                <img
+                  src={project.images[currentImageIndex[idx]]}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-all duration-700 scale-105 group-hover:scale-100"
+                />
+                
+                {/* Visual Overlay removed to show real colors */}
+                <div className="absolute inset-0 transition-colors duration-700"></div>
 
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 bg-amber-100 text-stone-700 text-xs font-medium rounded-full border border-amber-300 hover:border-amber-500 transition-colors"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap gap-4 pt-4">
-                    <a
-                      href={project.liveLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-gradient-to-r from-stone-900 via-amber-900 to-stone-800 hover:from-stone-800 hover:to-amber-800 text-white px-6 py-2.5 rounded-lg font-medium transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-1"
-                    >
-                      <ExternalLink size={18} />
-                      View Live
-                    </a>
-                    <a
-                      href={project.githubLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-amber-400 hover:border-amber-600 text-stone-700 hover:text-stone-900 px-6 py-2.5 rounded-lg font-medium transition-all duration-200 hover:bg-amber-100"
-                    >
-                      <Github size={18} />
-                      Code
-                    </a>
-                  </div>
-                </div>
-
-                <div className="relative w-full lg:w-80 h-56 lg:h-48 rounded-lg overflow-hidden shadow-xl group-hover:shadow-2xl transition-all duration-300">
-                  <img
-                    src={project.images[currentImageIndex[idx]]}
-                    alt={`${project.title} preview ${currentImageIndex[idx] + 1}`}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    onError={(e) => {
-                      e.currentTarget.src = 'https://via.placeholder.com/400x300/fef3c7/78716c?text=Project+Image';
-                    }}
-                  />
-                  
-                  {project.images.length > 1 && (
-                    <>
-                      <button
-                        onClick={() => prevImage(idx)}
-                        className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-stone-900 p-2 rounded-full transition-all opacity-0 group-hover:opacity-100 shadow-lg"
-                        aria-label="Previous image"
+                {/* Nav Overlay */}
+                {project.images.length > 1 && (
+                  <div className="absolute bottom-6 inset-x-6 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
+                    <div className="flex gap-2">
+                       <button
+                        onClick={(e) => { e.preventDefault(); prevImage(idx); }}
+                        className="p-3 bg-white/90 backdrop-blur-md rounded-xl text-slate-900 shadow-xl hover:bg-white transition-all"
                       >
                         <ChevronLeft size={20} />
                       </button>
-                      
                       <button
-                        onClick={() => nextImage(idx)}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-stone-900 p-2 rounded-full transition-all opacity-0 group-hover:opacity-100 shadow-lg"
-                        aria-label="Next image"
+                        onClick={(e) => { e.preventDefault(); nextImage(idx); }}
+                        className="p-3 bg-white/90 backdrop-blur-md rounded-xl text-slate-900 shadow-xl hover:bg-white transition-all"
                       >
                         <ChevronRight size={20} />
                       </button>
-                      
-                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-                        {project.images.map((_, imgIdx) => (
-                          <button
-                            key={imgIdx}
-                            onClick={() => {
-                              setCurrentImageIndex((prev) => {
-                                const newIndices = [...prev];
-                                newIndices[idx] = imgIdx;
-                                return newIndices;
-                              });
-                            }}
-                            className={`w-2 h-2 rounded-full transition-all ${
-                              currentImageIndex[idx] === imgIdx
-                                ? 'bg-amber-600 w-6'
-                                : 'bg-white/70 hover:bg-white'
-                            }`}
-                            aria-label={`Go to image ${imgIdx + 1}`}
-                          />
-                        ))}
-                      </div>
-                    </>
-                  )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Content */}
+              <div className="p-10 md:p-12 flex flex-col flex-grow">
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.awsServices?.map((service) => (
+                    <span
+                      key={service}
+                      className="px-3 py-1 bg-slate-900 text-white text-[9px] font-black uppercase tracking-widest rounded-md"
+                    >
+                      {service}
+                    </span>
+                  ))}
+                </div>
+
+                <h3 className="text-2xl font-black text-slate-900 mb-4 tracking-tighter uppercase italic leading-tight">
+                  {project.title}
+                </h3>
+                
+                <p className="text-slate-500 text-sm leading-relaxed mb-8 font-medium">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-col sm:flex-row items-center gap-4 mt-auto">
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 bg-slate-900 text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-slate-700 transition-all"
+                  >
+                    View Project 
+                    <ExternalLink size={16} />
+                  </a>
+                  <a
+                    href={project.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 bg-white border border-slate-200 text-slate-900 font-black text-xs uppercase tracking-widest rounded-xl hover:bg-slate-50 transition-all"
+                  >
+                    Code
+                    <Github size={16} />
+                  </a>
                 </div>
               </div>
             </div>
@@ -176,3 +184,4 @@ export default function Projects() {
     </section>
   );
 }
+

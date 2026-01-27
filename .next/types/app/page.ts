@@ -1,4 +1,4 @@
-// File: C:\Users\Office\Documents\PROJECTSFORFUN\portfolio-2\app\page.js
+// File: C:\Users\Office\Documents\PROJECTSFORFUN\PORTFOLIO-versio1.1\portfolio\app\page.js
 import * as entry from '../../../app/page.js'
 import type { ResolvingMetadata } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
